@@ -1,69 +1,114 @@
 
-let orders = JSON.parse(localStorage.getItem("orders")) || [];
+const API_URL = "http://localhost:3000/api/orders";
 
-let kitchenDiv = document.getElementById("kitchen-orders");
+const kitchenDiv = document.getElementById("kitchen-orders");
 
-// Display food items from active orders
-orders.forEach(function(order) {
+let isLoading = false;
 
-    if (order.status !== "Submitted" &&
-        order.status !== "Stored" &&
-        order.status !== "Sent to Pickup") {
-        return;
+async function loadKitchenOrders() {
+    if (isLoading) return;
+
+    isLoading = true;
+
+    try {
+        const response = await fetch(API_URL);
+
+        if (!response.ok) {
+            throw new Error("Could not retrieve orders");
+        }
+
+        const orders = await response.json();
+
+        kitchenDiv.innerHTML = "";
+
+        const kitchenOrders = orders.filter(function(order) {
+            return (
+                order.status === "Submitted" ||
+                order.status === "Stored" ||
+                order.status === "Sent to Pickup"
+            ) &&
+            !order.food_ready &&
+            order.items.some(function(item) {
+                return item.category === "Food";
+            });
+        });
+
+        if (kitchenOrders.length === 0) {
+            kitchenDiv.textContent = "No pending food orders.";
+            return;
+        }
+
+        kitchenOrders.forEach(function(order) {
+
+            let foodItems = order.items.filter(function(item) {
+                return item.category === "Food";
+            });
+
+            let div = document.createElement("div");
+
+            let heading = document.createElement("h3");
+            heading.textContent = "Customer: " + order.customer_name;
+
+            let items = document.createElement("p");
+            items.textContent = "Items: " + foodItems.map(function(item) {
+                return item.name;
+            }).join(", ");
+
+            let type = document.createElement("p");
+            type.textContent = "Order Type: " + order.order_type;
+
+            let status = document.createElement("p");
+            status.textContent = "Order Status: " + order.status;
+
+            let button = document.createElement("button");
+            button.textContent = "Mark Food Ready";
+
+            button.onclick = async function() {
+
+                button.disabled = true;
+
+                try {
+                    const response = await fetch(
+                        `${API_URL}/${order.id}/food-ready`,
+                        {
+                            method: "PATCH"
+                        }
+                    );
+
+                    if (!response.ok) {
+                        throw new Error("Could not update order");
+                    }
+
+                    alert("Food marked as ready!");
+
+                    loadKitchenOrders();
+
+                } catch (error) {
+                    console.error(error);
+                    alert("Could not update food status.");
+                    button.disabled = false;
+                }
+            };
+
+            div.appendChild(heading);
+            div.appendChild(items);
+            div.appendChild(type);
+            div.appendChild(status);
+            div.appendChild(button);
+            div.appendChild(document.createElement("hr"));
+
+            kitchenDiv.appendChild(div);
+        });
+
+    } catch (error) {
+        console.error(error);
+        kitchenDiv.textContent = "Could not load kitchen orders.";
+    }  finally {
+        isLoading = false;
     }
-
-    let foodItems = order.items.filter(function(item) {
-        return item.category === "Food";
-    });
-
-    if (foodItems.length === 0) {
-        return;
-    }
-
-    let div = document.createElement("div");
-
-    let heading = document.createElement("h3");
-    heading.textContent = "Order #" + order.id;
-
-    let items = document.createElement("p");
-    items.textContent = foodItems.map(function(item) {
-        return item.name;
-    }).join(", ");
-
-    let status = document.createElement("p");
-    status.textContent = "Order Status: " + order.status;
-
-    
-let button = document.createElement("button");
-button.textContent = "Mark Food Ready";
-
-button.onclick = function() {
-    order.foodReady = true;
-
-    localStorage.setItem("orders", JSON.stringify(orders));
-
-    alert("Food marked as ready!");
-    location.reload();
-};
-
-div.appendChild(heading);
-div.appendChild(items);
-div.appendChild(status);
-
-if (order.foodReady === true) {
-    let ready = document.createElement("p");
-    ready.textContent = "Food Ready";
-    div.appendChild(ready);
-} else {
-    div.appendChild(button);
 }
 
-div.appendChild(document.createElement("hr"));
+loadKitchenOrders();
 
-
-    kitchenDiv.appendChild(div);
-});
-
-if (kitchenDiv.children.length === 0) {
-    kitchenDiv.textContent = "No food orders yet.";
-}
+// Automatically refresh every 3 seconds
+setInterval(loadKitchenOrders, 3000);

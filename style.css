@@ -1,53 +1,362 @@
 
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background-color: #e8f0ed;
-    color: #243b35;
+* {
+    box-sizing: border-box;
 }
 
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f0f5f2;
+    color: #243b35;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+
 header {
-    background-color: #234d42;
+    background: linear-gradient(135deg, #173c32, #2d6857);
     color: white;
     text-align: center;
-    padding: 30px;
+    padding: 35px 20px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
 }
+
+header h1 {
+    margin: 0;
+    font-size: 36px;
+    letter-spacing: 1px;
+}
+
+header p {
+    margin: 10px 0 0;
+    color: #d0e4dc;
+    font-size: 16px;
+}
+
+/* Dashboard */
 
 .dashboard {
     padding: 30px;
     text-align: center;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    flex: 1;
 }
+
+h2 {
+    color: #234d42;
+    margin-top: 25px;
+}
+
+h3 {
+    color: #234d42;
+}
+
+/* Station Cards */
 
 .stations {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 20px;
-    max-width: 800px;
+    max-width: 1000px;
     margin: 30px auto;
 }
 
 .stations a {
-    background-color: #d0e4dc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: white;
     color: #234d42;
-    padding: 25px;
-    border-radius: 10px;
+    padding: 30px 20px;
+    min-height: 110px;
+    border-radius: 12px;
+    border: 1px solid #d5e3dc;
+    border-top: 4px solid #2d6857;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    transition: 0.2s ease;
+}
+
+.stations a:hover {
+    background-color: #234d42;
+    color: white;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+}
+
+/* Input Fields */
+
+label {
+    font-weight: bold;
+    color: #234d42;
+}
+
+input,
+select {
+    padding: 12px 15px;
+    border: 1px solid #bdcfc6;
+    border-radius: 8px;
+    background-color: white;
+    color: #243b35;
+    font-size: 15px;
+    margin: 8px;
+    max-width: 100%;
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid #6da58f;
+    outline-offset: 1px;
+}
+
+/* Buttons */
+
+button {
+    background-color: #2d6857;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    margin: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+    background-color: #173c32;
+}
+
+button:disabled {
+    background-color: #d5ddd8;
+    color: #65736b;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* Menu */
+
+#menu-items {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px auto;
+}
+
+#menu-items button {
+    background-color: white;
+    color: #234d42;
+    border: 1px solid #bdcfc6;
+    padding: 18px;
+    min-width: 160px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+#menu-items button:hover {
+    background-color: #d0e4dc;
+}
+
+/* Current Order */
+
+#order-items {
+    background-color: white;
+    border: 1px solid #d5e3dc;
+    border-radius: 12px;
+    padding: 20px;
+    max-width: 650px;
+    margin: 20px auto;
+    min-height: 70px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+#total {
+    color: #234d42;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* Order Containers */
+
+#stored-orders,
+#kitchen-orders,
+#drink-orders,
+#bagging-orders,
+#front-bagging-orders,
+#pickup-orders,
+#front-orders,
+#front-drink-orders {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin: 25px auto;
+    max-width: 1100px;
+}
+
+/* Individual Order Cards */
+
+#stored-orders > div,
+#kitchen-orders > div,
+#drink-orders > div,
+#bagging-orders > div,
+#front-bagging-orders > div,
+#pickup-orders > div,
+#front-orders > div,
+#front-drink-orders > div {
+    background-color: white;
+    padding: 24px;
+    border-radius: 12px;
+    border: 1px solid #d5e3dc;
+    border-left: 5px solid #2d6857;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+/* Order Card Text */
+
+#stored-orders h3,
+#kitchen-orders h3,
+#drink-orders h3,
+#bagging-orders h3,
+#front-bagging-orders h3,
+#pickup-orders h3,
+#front-orders h3,
+#front-drink-orders h3 {
+    margin-top: 0;
+    font-size: 20px;
+}
+
+p {
+    line-height: 1.6;
+}
+
+/* Order Status */
+
+.food-status,
+.drink-status,
+.payment-status {
+    background-color: #edf4f0;
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+/* Queue Position */
+
+#pickup-orders h2 {
+    background-color: #234d42;
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 0;
+    font-size: 18px;
+}
+
+/* Action Buttons */
+
+.complete-order,
+.send-order,
+.pay-order,
+#submit-order,
+#store-order {
+    width: 100%;
+    margin: 6px 0;
+}
+
+/* Dividers */
+
+hr {
+    border: none;
+    border-top: 1px solid #d5e3dc;
+    margin: 20px 0;
+}
+
+/* Hide unnecessary dividers inside order cards */
+
+#stored-orders hr,
+#kitchen-orders hr,
+#drink-orders hr,
+#bagging-orders hr,
+#front-bagging-orders hr,
+#pickup-orders hr,
+#front-orders hr,
+#front-drink-orders hr {
+    display: none;
+}
+
+/* Back to Dashboard */
+
+.dashboard > p > a {
+    display: inline-block;
+    color: #234d42;
+    background-color: white;
+    border: 1px solid #bdcfc6;
+    padding: 12px 20px;
+    border-radius: 8px;
     text-decoration: none;
     font-weight: bold;
 }
 
-.stations a:hover {
-    background-color: #a7c9bb;
+.dashboard > p > a:hover {
+    background-color: #d0e4dc;
 }
 
+/* Footer */
+
 footer {
-    background-color: #234d42;
+    background-color: #173c32;
     color: white;
     text-align: center;
-    padding: 15px;
+    padding: 18px;
+    margin-top: auto;
+    font-size: 14px;
 }
+
+/* Tablet Layout */
+
+@media (max-width: 900px) {
+    .stations {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile Layout */
 
 @media (max-width: 600px) {
     .stations {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard {
+        padding: 15px;
+    }
+
+    header h1 {
+        font-size: 28px;
+    }
+
+    input,
+    select {
+        width: 100%;
+        margin: 8px 0;
+    }
+
+    #stored-orders,
+    #kitchen-orders,
+    #drink-orders,
+    #bagging-orders,
+    #front-bagging-orders,
+    #pickup-orders,
+    #front-orders,
+    #front-drink-orders {
         grid-template-columns: 1fr;
     }
 }

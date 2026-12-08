@@ -15,6 +15,12 @@
     </header>
 
     <main class="dashboard">
+
+        <label for="customerName">Customer Name:</label>
+        <input type="text" id="customerName" required>
+
+        <br><br>
+
         <h2>Order Type</h2>
 
         <select id="order-type">
@@ -30,12 +36,37 @@
 
         <h3>Total: $<span id="total">0.00</span></h3>
 
-        <button id="submit-order">Submit Order</button>
+        <h2>Payment</h2>
+
+        <label for="payment-method">Payment Method:</label>
+
+        <select id="payment-method" required>
+            <option value="">Select Payment Method</option>
+            <option value="Cash">Cash</option>
+            <option value="Card">Card</option>
+        </select>
+
+        <br><br>
+
+        <button id="submit-order">Pay &amp; Submit Order</button>
+
+        <br><br>
+        <hr>
+
+        <!-- Front Counter Drink Preparation -->
+        <h2>Pending Drinks</h2>
+
+        <p>Prepare drinks for Dine-In and Carryout orders.</p>
+        <div id="front-drink-orders"></div>
+
+        <hr>
 
         <p><a href="index.html">Back to Dashboard</a></p>
+
     </main>
 
     <script src="menu.js"></script>
     <script src="front-counter.js"></script>
+
 </body>
 </html>
